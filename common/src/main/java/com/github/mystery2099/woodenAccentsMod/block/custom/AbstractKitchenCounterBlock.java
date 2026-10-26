@@ -1,6 +1,5 @@
 package com.github.mystery2099.woodenAccentsMod.block.custom;
 
-import com.github.mystery2099.woodenAccentsMod.block.BlockStateConfigurer;
 import com.github.mystery2099.woodenAccentsMod.registry.tag.ModBlockTags;
 import org.apache.commons.lang3.tuple.Pair;
 import net.minecraft.sounds.SoundSource;
@@ -61,11 +60,9 @@ public abstract class AbstractKitchenCounterBlock extends AbstractWaterloggableB
         super(BlockBehaviour.Properties.ofFullCopy(baseBlock));
         this.baseBlock = baseBlock;
         this.topBlock = topBlock;
-        this.registerDefaultState(BlockStateConfigurer.with(defaultBlockState(), c -> {
-            c.setProperty(FACING, Direction.NORTH);
-            c.setProperty(SHAPE, StairsShape.STRAIGHT);
-            return null;
-        }));
+        this.registerDefaultState(defaultBlockState()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(SHAPE, StairsShape.STRAIGHT));
     }
 
     private static Map<Pair<Direction, StairsShape>, VoxelShape> createShapeMap() {
