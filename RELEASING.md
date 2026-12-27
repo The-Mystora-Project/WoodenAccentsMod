@@ -8,10 +8,26 @@ The workflow publishes to GitHub Releases only. Modrinth and CurseForge are upda
 
 Versions look like `<minecraft_version>-<content_version>`, for example `1.21.1-1.3.0.0`. The version lives in `mod_version` in `gradle.properties`.
 
-- Bump the second number (`1.3.0.0` to `1.4.0.0`) for big feature updates, like a new block family or workstation.
-- Bump the third number (`1.3.0.0` to `1.3.1.0`) for smaller additions, like new recipes or tweaks to existing blocks.
-- Bump the last number (`1.3.1.0` to `1.3.1.1`) for fixes, ports of the same content to another Minecraft version, and any other rebuild.
-- Bump once per release, not once per PR. After a release, the first change bumps the version and later changes add to that same changelog section until it ships. Unreleased versions can be renumbered or merged freely.
+Before bumping `mod_version`, check whether the current version has shipped:
+
+```bash
+git ls-remote --tags origin "v$(sed -n 's/^mod_version=//p' gradle.properties)"
+```
+
+- **No output (not shipped):** Normally don't bump. Add your change to the existing `CHANGELOG.md` section. Only renumber if the new change is bigger than the version currently reflects (for example, a new block family landing in an unreleased `1.3.1.0` makes it `1.4.0.0`).
+- **Output (shipped):** Bump once, by the biggest change since that release, and start a new `CHANGELOG.md` section.
+
+Docs, CI, build tooling, and refactors with no player-visible effect don't need a bump on their own.
+
+| Part | Example | Use for |
+|---|---|---|
+| First | `1.3.0.0` to `2.0.0.0` | Major overhaul or something that breaks existing worlds |
+| Second | `1.3.0.0` to `1.4.0.0` | Big feature updates, like a new block family or workstation |
+| Third | `1.3.0.0` to `1.3.1.0` | Smaller additions, like new recipes or tweaks to existing blocks |
+| Last | `1.3.1.0` to `1.3.1.1` | Fixes, ports of the same content to another Minecraft version, and any other rebuild |
+
+Bumping a number resets every number to its right to `0`.
+
 - Never republish a version. Every published build gets its own.
 - Don't put loader names or `-beta` suffixes in the version. Fabric and NeoForge builds share a version, and the release type handles stability.
 
@@ -27,8 +43,8 @@ Versions look like `<minecraft_version>-<content_version>`, for example `1.21.1-
 
 ## Prepare a release
 
-1. Set `mod_version` in `gradle.properties`. Documentation-only changes do not need a new mod version.
-2. Make sure `CHANGELOG.md` has a non-empty `## [<mod_version>] - YYYY-MM-DD` section. Publishing fails without one, since that section becomes the release notes. A normal `build` does not validate the release notes.
+1. Confirm `mod_version` in `gradle.properties`.
+2. Make sure `CHANGELOG.md` has a non-empty `## [<mod_version>] - YYYY-MM-DD` section. Publishing fails without one, since that section becomes the release notes. It's usually written early, so set its date to the day you actually publish. A normal `build` does not validate the release notes.
 3. Run `./gradlew build` and regenerate data if needed. CI builds both loaders on Linux and Windows and checks generated resources on Linux.
 4. Test both loaders in-game, including a dedicated server, before calling the release stable.
 5. Merge the version and changelog changes into `master` and confirm CI passes.
