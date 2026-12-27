@@ -57,3 +57,8 @@ replay_*.log
 /opencode.json
 /skills-lock.json
 forge/libs/
+/.claude/
+/.codex/
+/.junie/
+/CLAUDE.md
+/.mcp.json
