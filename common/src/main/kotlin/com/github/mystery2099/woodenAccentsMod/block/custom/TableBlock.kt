@@ -66,7 +66,7 @@ class TableBlock(val baseBlock: Block, private val topBlock: Block) :
     }
 
     init {
-        registerDefaultState(stateDefinition.any().with {
+        registerDefaultState(defaultBlockState().with {
             north to false
             east to false
             south to false

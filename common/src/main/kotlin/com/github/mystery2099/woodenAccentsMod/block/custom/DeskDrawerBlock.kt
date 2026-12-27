@@ -85,7 +85,7 @@ class DeskDrawerBlock(private val edgeBlock: Block, val baseBlock: Block) :
         get() = this isIn ModBlockTags.desks
 
     init {
-        this.registerDefaultState(this.stateDefinition.any().with { facing to Direction.NORTH }
+        this.registerDefaultState(defaultBlockState().with { facing to Direction.NORTH }
                 .withShape(left = false, right = false))
     }
 

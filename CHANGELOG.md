@@ -30,6 +30,7 @@ This file tracks player-visible changes and anything maintainers need to know be
 - Kitchen cabinets can no longer be crafted with ender chests. Crates and desk drawers now accept wooden chests from other mods.
 - Narrow bookshelves repair stale occupied slots when used, so shelves whose book data was lost in an older build can accept books again. Any books still stored are preserved; missing book data cannot be recovered.
 - Pushing desks with pistons no longer crashes the game, and placing desks or desk drawers with commands like `/setblock` no longer fails.
+- Tables, support beams, and desk drawers no longer start waterlogged when placed with commands.
 
 ## [1.21.1-1.2.0.0] - 2026-09-25
 
