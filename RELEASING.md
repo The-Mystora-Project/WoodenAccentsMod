@@ -11,7 +11,7 @@ Versions look like `<minecraft_version>-<content_version>`, for example `1.21.1-
 Before bumping `mod_version`, check whether the current version has shipped:
 
 ```bash
-git ls-remote --tags origin "v$(sed -n 's/^mod_version=//p' gradle.properties)"
+git ls-remote --tags https://github.com/The-Mystora-Project/WoodenAccentsMod.git "v$(sed -n 's/^mod_version=//p' gradle.properties)"
 ```
 
 - **No output (not shipped):** Normally don't bump. Add your change to the existing `CHANGELOG.md` section. Only renumber if the new change is bigger than the version currently reflects (for example, a new block family landing in an unreleased `1.3.1.0` makes it `1.4.0.0`).
