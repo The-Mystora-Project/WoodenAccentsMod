@@ -21,6 +21,7 @@ open class OmnidirectionalConnectingBlock(settings: Properties) : PipeBlock(2.0F
 
     init {
         registerDefaultState(defaultBlockState().with {
+            waterlogged to false
             north to false
             east to false
             south to false

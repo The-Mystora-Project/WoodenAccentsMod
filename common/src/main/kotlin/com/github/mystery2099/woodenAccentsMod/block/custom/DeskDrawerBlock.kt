@@ -85,7 +85,7 @@ class DeskDrawerBlock(private val edgeBlock: Block, val baseBlock: Block) :
         get() = this isIn ModBlockTags.desks
 
     init {
-        this.registerDefaultState(this.stateDefinition.any().with { facing to Direction.NORTH }
+        this.registerDefaultState(defaultBlockState().with { facing to Direction.NORTH }
                 .withShape(left = false, right = false))
     }
 
@@ -107,7 +107,7 @@ class DeskDrawerBlock(private val edgeBlock: Block, val baseBlock: Block) :
         builder.add(facing, shape)
     }
 
-    private fun getAdjacentStates(world: LevelAccessor, pos: BlockPos, state: BlockState = world.getBlockState(pos)): Array<BlockState> {
+    private fun getAdjacentStates(world: LevelAccessor, pos: BlockPos, state: BlockState): Array<BlockState> {
         return arrayOf(
             world.getBlockState(pos.relative(state.getValue(facing).getClockWise())),
             world.getBlockState(pos.relative(state.getValue(facing).getCounterClockWise()))
@@ -171,7 +171,7 @@ class DeskDrawerBlock(private val edgeBlock: Block, val baseBlock: Block) :
         pos: BlockPos,
         neighborPos: BlockPos
     ): BlockState {
-        val adjacentStates = getAdjacentStates(world, pos)
+        val adjacentStates = getAdjacentStates(world, pos, state)
         return super.updateShape(state, direction, neighborState, world, pos, neighborPos)
             .withShape(
                 left = state.canConnectTo(adjacentStates[0]),

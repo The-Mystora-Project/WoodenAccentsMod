@@ -98,7 +98,7 @@ class DeskBlock(val baseBlock: Block, private val topBlock: Block) :
     private fun BlockState.canConnectTo(otherState: BlockState): Boolean {
         return (this.isDesk || this.isDeskDrawer) && (otherState.isDesk || otherState.isDeskDrawer)
     }
-    private fun checkNeighbors(world: LevelAccessor, pos: BlockPos, state: BlockState = world.getBlockState(pos)): Array<Boolean> {
+    private fun checkNeighbors(world: LevelAccessor, pos: BlockPos, state: BlockState): Array<Boolean> {
         val leftState = world.getBlockState(pos.relative(state.getValue(facing).getClockWise()))
         val rightState = world.getBlockState(pos.relative(state.getValue(facing).getCounterClockWise()))
         val left = state.canConnectTo(leftState)
@@ -133,7 +133,7 @@ class DeskBlock(val baseBlock: Block, private val topBlock: Block) :
         pos: BlockPos,
         neighborPos: BlockPos
     ): BlockState {
-        val checkedNeighbors = checkNeighbors(world, pos)
+        val checkedNeighbors = checkNeighbors(world, pos, state)
         return super.updateShape(state, direction, neighborState, world, pos, neighborPos)
             .withShape(
                 left = checkedNeighbors[0],
