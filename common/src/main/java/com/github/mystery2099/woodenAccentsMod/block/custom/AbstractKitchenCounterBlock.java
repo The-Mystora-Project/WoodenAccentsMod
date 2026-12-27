@@ -1,6 +1,5 @@
 package com.github.mystery2099.woodenAccentsMod.block.custom;
 
-import com.github.mystery2099.woodenAccentsMod.block.BlockStateConfigurer;
 import com.github.mystery2099.woodenAccentsMod.registry.tag.ModBlockTags;
 import org.apache.commons.lang3.tuple.Pair;
 import net.minecraft.sounds.SoundSource;
@@ -61,11 +60,9 @@ public abstract class AbstractKitchenCounterBlock extends AbstractWaterloggableB
         super(BlockBehaviour.Properties.ofFullCopy(baseBlock));
         this.baseBlock = baseBlock;
         this.topBlock = topBlock;
-        this.registerDefaultState(BlockStateConfigurer.with(defaultBlockState(), c -> {
-            c.setProperty(FACING, Direction.NORTH);
-            c.setProperty(SHAPE, StairsShape.STRAIGHT);
-            return null;
-        }));
+        this.registerDefaultState(defaultBlockState()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(SHAPE, StairsShape.STRAIGHT));
     }
 
     private static Map<Pair<Direction, StairsShape>, VoxelShape> createShapeMap() {
@@ -137,16 +134,14 @@ public abstract class AbstractKitchenCounterBlock extends AbstractWaterloggableB
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return OUTLINE_SHAPE_MAP.get(
                 Pair.of(state.getValue(FACING), state.getValue(SHAPE))
         );
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getCollisionShape(@NotNull BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return Shapes.block();
     }
 
@@ -166,7 +161,7 @@ public abstract class AbstractKitchenCounterBlock extends AbstractWaterloggableB
     @Deprecated
     @Override
     @SuppressWarnings("deprecation")
-    public @NotNull BlockState updateShape(@NotNull BlockState state, Direction direction, BlockState neighborState, @NotNull LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+    public @NotNull BlockState updateShape(@NotNull BlockState state, Direction direction, BlockState neighborState, @NotNull LevelAccessor world, @NotNull BlockPos pos, @NotNull BlockPos neighborPos) {
         var stateForNeighborUpdate = super.updateShape(state, direction, neighborState, world, pos, neighborPos);
         if (direction.getAxis().isHorizontal()) {
             return stateForNeighborUpdate.setValue(SHAPE, getCounterShape(state, world, pos));
@@ -175,14 +170,13 @@ public abstract class AbstractKitchenCounterBlock extends AbstractWaterloggableB
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public BlockState rotate(BlockState state, Rotation rotation) {
+    public @NotNull BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
     @SuppressWarnings("deprecation")
-    public BlockState mirror(BlockState state, Mirror mirror) {
+    public @NotNull BlockState mirror(BlockState state, Mirror mirror) {
         var direction = state.getValue(FACING);
         var stairShape = state.getValue(SHAPE);
         switch (mirror) {
@@ -229,7 +223,7 @@ public abstract class AbstractKitchenCounterBlock extends AbstractWaterloggableB
     }
 
     @Override
-    public void onPlace(BlockState state, Level world, BlockPos pos, BlockState oldState, boolean notify) {
+    public void onPlace(BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState oldState, boolean notify) {
         if (state.is(state.getBlock())) return;
         world.neighborChanged(this.baseBlock.defaultBlockState(), pos, Blocks.AIR, pos, false);
         // BlockBehaviour.onPlace is protected on other instances in modern versions, so instead
@@ -240,7 +234,7 @@ public abstract class AbstractKitchenCounterBlock extends AbstractWaterloggableB
     }
 
     @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean moved) {
+    public void onRemove(BlockState state, @NotNull Level world, @NotNull BlockPos pos, BlockState newState, boolean moved) {
         if (state.is(newState.getBlock())) return;
         this.baseBlock.defaultBlockState().onRemove(world, pos, newState, moved);
     }
